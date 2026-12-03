@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فيرمة MODOX: 100 نهار و100 ليلة</title>
+<meta name="description" content="لعبة مغربية: بالنهار كتخدم الفيرمة، بالليل كتحضي راسك. عيش 100 نهار و100 ليلة. للـPC والتيليفون.">
+<meta property="og:title" content="فيرمة MODOX">
+<meta property="og:description" content="بالنهار كتخدم الفيرمة، بالليل كتحضي راسك. عيش 100 نهار و100 ليلة.">
+<meta property="og:image" content="https://modoxstore.github.io/firma-modox-game/img/day.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #121a3a;      /* the sky after 19:30 */
+    --night-2: #1b2552;
+    --lamp: #f4b23e;       /* the floodlights and the lantern */
+    --door: #2a63c4;       /* the farmhouse's blue door and shutters */
+    --lime: #ece6da;       /* lime-washed walls */
+    --sand: #c9a172;       /* the yard by day */
+    --jinn: #d23a2e;
+    --text-dim: #aab0cc;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--night); color: var(--lime);
+    font: 400 1.125rem/1.75 "Tajawal", system-ui, sans-serif;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: var(--lamp); }
+  :focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+  .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* ---- hero: drag from day to night ---- */
+  .hero { position: relative; height: min(92vh, 860px); min-height: 520px; overflow: hidden; user-select: none; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero .night { clip-path: inset(0 0 0 var(--cut, 50%)); }
+  .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to top, var(--night) 0%, rgba(18,26,58,.55) 32%, rgba(18,26,58,0) 60%); }
+  .handle {
+    position: absolute; top: 0; bottom: 0; left: var(--cut, 50%); width: 0; z-index: 2;
+    border-left: 2px solid var(--lamp); cursor: ew-resize;
+  }
+  .handle button {
+    position: absolute; top: 38%; left: 0; transform: translate(-50%, -50%);
+    font: 700 1.05rem/1 "Tajawal", sans-serif; color: var(--night); background: var(--lamp);
+    border: 0; border-radius: 999px; padding: .7rem 1.1rem; cursor: ew-resize; white-space: nowrap;
+    box-shadow: 0 0 0 6px rgba(244,178,62,.25), 0 0 40px rgba(244,178,62,.55);
+    direction: ltr; font-variant-numeric: tabular-nums;
+  }
+  .hero-text { position: absolute; z-index: 3; inset-inline: 0; bottom: 3.5rem; pointer-events: none; }
+  .hero-text .wrap > * { pointer-events: auto; }
+  h1 {
+    margin: 0; font: 400 clamp(3.4rem, 11vw, 8.5rem)/.95 "Lalezar", serif; color: var(--lime);
+    text-shadow: 0 4px 0 rgba(0,0,0,.35);
+  }
+  h1 span { font-size: .62em; display: inline-block; margin-inline-start: .15em; letter-spacing: .02em; }
+  .lede { margin: .8rem 0 1.6rem; font-size: clamp(1.2rem, 2.6vw, 1.6rem); font-weight: 500; max-width: 30ch; }
+  .btn {
+    display: inline-block; text-decoration: none; font: 700 1.15rem/1 "Tajawal", sans-serif;
+    background: var(--lamp); color: var(--night); padding: 1rem 1.8rem; border-radius: 6px;
+  }
+  .btn:hover { background: #ffc65c; }
+  .hint { display: block; margin-top: .9rem; font-size: .95rem; color: var(--text-dim); }
+
+  /* ---- the loop ---- */
+  section { padding: 5.5rem 0; }
+  h2 { font: 400 clamp(2.2rem, 5vw, 3.4rem)/1.1 "Lalezar", serif; margin: 0 0 1.6rem; color: var(--lime); }
+  .loop { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .loop div { border-top: 4px solid var(--c); padding-top: 1.1rem; }
+  .loop h3 { margin: 0 0 .4rem; font: 400 1.9rem/1.2 "Lalezar", serif; color: var(--c); }
+  .loop p { margin: 0; color: var(--text-dim); max-width: 32ch; }
+
+  /* ---- pictures ---- */
+  .shots { background: var(--night-2); }
+  .strip { display: grid; grid-auto-flow: column; grid-auto-columns: min(78vw, 560px); gap: 1rem;
+    overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 1.25rem 1rem; }
+  .strip figure { margin: 0; scroll-snap-align: start; }
+  .strip img { border-radius: 4px; aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+  .strip figcaption { margin-top: .5rem; color: var(--text-dim); font-size: 1rem; }
+
+  /* ---- downloads ---- */
+  .dl { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(236,230,218,.18); }
+  .dl li { display: grid; grid-template-columns: 1fr auto; gap: .4rem 2rem; align-items: center;
+    padding: 1.6rem 0; border-bottom: 1px solid rgba(236,230,218,.18); }
+  .dl h3 { margin: 0; font: 700 1.45rem/1.3 "Tajawal", sans-serif; }
+  .dl .size { color: var(--lamp); font-weight: 700; margin-inline-start: .6rem; white-space: nowrap; }
+  .dl p { margin: .2rem 0 0; color: var(--text-dim); grid-column: 1; }
+  .dl .get { grid-column: 2; grid-row: 1 / span 2; }
+  .dl .get[aria-disabled="true"] { background: transparent; color: var(--text-dim); border: 1px dashed var(--text-dim); pointer-events: none; }
+  .steps { margin: 2.5rem 0 0; padding: 1.4rem 1.6rem; background: var(--night-2); border-inline-start: 4px solid var(--door); }
+  .steps h3 { margin: 0 0 .6rem; font: 700 1.2rem/1.3 "Tajawal", sans-serif; }
+  .steps ol { margin: 0; padding-inline-start: 1.4rem; color: var(--text-dim); }
+
+  /* ---- rules of the night ---- */
+  .rules { background: var(--night-2); }
+  .rules blockquote { margin: 0; font: 400 clamp(1.6rem, 3.6vw, 2.4rem)/1.5 "Lalezar", serif; max-width: 26ch; }
+  .rules cite { display: block; margin-top: 1rem; font: 500 1.05rem/1.4 "Tajawal", sans-serif; font-style: normal; color: var(--text-dim); }
+
+  footer { padding: 2.5rem 0 3rem; color: var(--text-dim); font-size: .95rem; }
+
+  @media (max-width: 760px) {
+    .loop { grid-template-columns: 1fr; gap: 1.8rem; }
+    .dl li { grid-template-columns: 1fr; }
+    .dl .get { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .6rem; }
+    .hero-text { bottom: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero" id="hero" style="--cut:50%">
+  <img src="img/day.jpg" alt="الحقل فالنهار: الطماطم، التراكتور والكوري">
+  <img class="night" src="img/night.jpg" alt="نفس الحقل فالليل، تحت الضواو">
+  <div class="handle" id="handle">
+    <button type="button" id="clock" aria-label="جر باش تبدل من النهار لليل">12:00</button>
+  </div>
+  <div class="hero-text">
+    <div class="wrap">
+      <h1>فيرمة <span>MODOX</span></h1>
+      <p class="lede">بالنهار كتخدم الفيرمة. بالليل كتحضي راسك. عيش 100 نهار و100 ليلة.</p>
+      <a class="btn" href="#download">حمّل اللعبة</a>
+      <span class="hint">جر الضو باش تشوف الفيرمة بالليل</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>نهار، ليل، وعاود</h2>
+      <div class="loop">
+        <div style="--c: var(--sand)">
+          <h3>النهار</h3>
+          <p>زرع الطماطم والبطاطا، سقي من البير، حلب البقرة، وبيع الغلة فالسوق. عمي علال عندو ليك خدمة كل نهار.</p>
+        </div>
+        <div style="--c: var(--lamp)">
+          <h3>الليل</h3>
+          <p>من 19:30 الفوق، سد الباب وشعل الضو. شي حد كيدق، شي صوت من البير… ما تحلش، وما تخرجش.</p>
+        </div>
+        <div style="--c: var(--jinn)">
+          <h3>100 ليلة</h3>
+          <p>كل ليلة فيها حاجة جديدة. وصل لليلة 100 وعرف شنو واقع فهاد الفيرمة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shots" aria-label="تصاور من اللعبة">
+    <div class="wrap"><h2>من داخل اللعبة</h2></div>
+    <div class="strip">
+      <figure><img loading="lazy" src="img/g_house.jpg" alt=""><figcaption>الدار، الكلب، والضو ديال الباب</figcaption></figure>
+      <figure><img loading="lazy" src="img/g_allal.jpg" alt=""><figcaption>عمي علال: «ملي تظلام، سد عليك الباب»</figcaption></figure>
+      <figure><img loading="lazy" src="img/g_souk.jpg" alt=""><figcaption>السوق فالدوار: الخبز، البطاريات، المازوط</figcaption></figure>
+      <figure><img loading="lazy" src="img/g_field.jpg" alt=""><figcaption>الحقل ديالك: الطماطم والبطاطا</figcaption></figure>
+      <figure><img loading="lazy" src="img/g_window.jpg" alt=""><figcaption>الليلة الأولى: شي حد واقف بعيد</figcaption></figure>
+      <figure><img loading="lazy" src="img/g_door.jpg" alt=""><figcaption>كيدق… واش غادي تحل؟</figcaption></figure>
+      <figure><img loading="lazy" src="img/g_headlights.jpg" alt=""><figcaption>ضواو ديال طوموبيل جاية فالليل</figcaption></figure>
+      <figure><img loading="lazy" src="img/g_torch.jpg" alt=""><figcaption>البيل فيدك ملي تطفا الضواو</figcaption></figure>
+      <figure><img loading="lazy" src="img/g_rain.jpg" alt=""><figcaption>الشتا والضباب</figcaption></figure>
+      <figure><img loading="lazy" src="img/g_phone.jpg" alt=""><figcaption>فالتيليفون: الأزرار كيبانو غير ملي تحتاجهم</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <h2>حمّل اللعبة</h2>
+      <ul class="dl">
+        <li>
+          <h3>PC ويندوز<span class="size" data-size="win"></span></h3>
+          <p>للـPC اللي فيه كارط ڭرافيك. ويندوز 10 ولا 11، 64 بيت.</p>
+          <a class="btn get" data-file="win" href="#">تحميل للـPC</a>
+        </li>
+        <li>
+          <h3>PC خفيف<span class="size" data-size="lite"></span></h3>
+          <p>للـPC الضعيف بلا كارط ڭرافيك، بحال Intel i3 ولا Ryzen 5 بلا GPU. الصورة بسيطة باش ما يتقطعش.</p>
+          <a class="btn get" data-file="lite" href="#">تحميل النسخة الخفيفة</a>
+        </li>
+        <li>
+          <h3>أندرويد<span class="size" data-size="apk"></span></h3>
+          <p>ملف APK للتيليفونات أندرويد 10 الفوق (arm64). كتخدم بالجودة الخفيفة.</p>
+          <a class="btn get" data-file="apk" href="#">تحميل APK</a>
+        </li>
+      </ul>
+      <div class="steps">
+        <h3>كيفاش تحط APK فالتيليفون</h3>
+        <ol>
+          <li>حمّل الملف فالتيليفون.</li>
+          <li>حلو من «التنزيلات».</li>
+          <li>إلا سولك، خلي «تثبيت من مصادر غير معروفة» للمتصفح.</li>
+          <li>كليكي «تثبيت»، ومن بعد «فتح».</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="rules">
+    <div class="wrap">
+      <blockquote>«آ ولدي، ملي تغرب الشمس، ما تصدقش كاع داكشي اللي كتشوف.»
+        <cite>عمي علال</cite>
+      </blockquote>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">فيرمة MODOX، صاوبها MODOX، 2026.</div>
+</footer>
+
+<script>
+  // Where each build is downloaded from, and its size. An empty link shows the button as "coming soon".
+  const DOWNLOADS = {
+    win:  { url: 'https://github.com/modoxstore/firma-modox-game/releases/download/v1.0/FirmaModox_Windows.zip', size: '787 MB' },
+    lite: { url: 'https://github.com/modoxstore/firma-modox-game/releases/download/v1.0/FirmaModox_Windows_Lite.zip', size: '349 MB' },
+    apk:  { url: 'https://github.com/modoxstore/firma-modox-game/releases/download/v1.0/FirmaModox-Android.apk', size: '379 MB' },
+  };
+  for (const [k, d] of Object.entries(DOWNLOADS)) {
+    const a = document.querySelector(`[data-file="${k}"]`);
+    const s = document.querySelector(`[data-size="${k}"]`);
+    if (s && d.size) s.textContent = d.size;
+    if (!a) continue;
+    if (d.url) { a.href = d.url; a.setAttribute('download', ''); }
+    else { a.textContent = 'قريبا'; a.setAttribute('aria-disabled', 'true'); a.removeAttribute('href'); }
+  }
+
+  // Hero: drag the lamp from day (right) to night (left); the clock follows from 12:00 to 00:00.
+  const hero = document.getElementById('hero'), clock = document.getElementById('clock');
+  function setCut(pct) {
+    pct = Math.max(0, Math.min(100, pct));
+    hero.style.setProperty('--cut', pct + '%');
+    const mins = Math.round((12 * 60) * (1 - pct / 100) / 5) * 5 + 12 * 60;   // 100% = 12:00, 0% = 24:00
+    const h = Math.floor(mins / 60) % 24, m = mins % 60;
+    clock.textContent = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  }
+  let dragging = false;
+  const pctAt = x => { const r = hero.getBoundingClientRect(); return (x - r.left) / r.width * 100; };
+  hero.addEventListener('pointerdown', e => { if (e.target.closest('a')) return; dragging = true; hero.setPointerCapture(e.pointerId); setCut(pctAt(e.clientX)); });
+  hero.addEventListener('pointermove', e => { if (dragging) setCut(pctAt(e.clientX)); });
+  hero.addEventListener('pointerup', () => { dragging = false; });
+  clock.addEventListener('keydown', e => {
+    const now = parseFloat(getComputedStyle(hero).getPropertyValue('--cut')) || 50;
+    if (e.key === 'ArrowLeft') { setCut(now - 5); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { setCut(now + 5); e.preventDefault(); }
+  });
+  // the one moment of motion: dusk falls once when the page opens
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) setCut(50);
+  else {
+    let t0 = null;
+    const run = t => { t0 ??= t; const k = Math.min(1, (t - t0) / 1800); setCut(92 - 42 * (1 - Math.pow(1 - k, 3))); if (k < 1 && !dragging) requestAnimationFrame(run); };
+    setCut(92); setTimeout(() => requestAnimationFrame(run), 500);
+  }
+</script>
+</body>
+</html>
